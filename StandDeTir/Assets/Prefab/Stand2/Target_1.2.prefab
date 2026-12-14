@@ -51,7 +51,7 @@ MonoBehaviour:
   verticalMode: 1
   amplitudeHigh: 1
   verticalSpeed: 1.2
-  hiddenPause: 1
+  hiddenPause: 0.5
   points: 50
   hitDelay: 1
   sinkSpeed: 3
