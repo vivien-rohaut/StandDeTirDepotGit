@@ -49,10 +49,10 @@ MonoBehaviour:
   amplitude: 0
   speed: 0
   verticalMode: 1
-  amplitudeHigh: 1
+  amplitudeHigh: 1.5
   verticalSpeed: 1.2
   hiddenPause: 0.5
-  points: 50
+  points: 69
   hitDelay: 1
   sinkSpeed: 3
   sinkDistance: 2

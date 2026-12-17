@@ -41,6 +41,10 @@ public class TargetMover : MonoBehaviour
     [SerializeField] private float verticalSpeed = 1f;
     [Tooltip("HangFromSpawn / RiseFromSpawn only: time the target stays hidden in the spawn point before coming out (seconds)")]
     [SerializeField] private float hiddenPause = 0.5f;
+    [Tooltip("HangFromSpawn / RiseFromSpawn only: if false, the target comes out once, then stays fully out " +
+             "and only moves horizontally. Amplitude High is then how far it hangs from the spawn point, " +
+             "and Vertical Speed is the speed at which it comes out.")]
+    [SerializeField] private bool oscillateVertically = true;
 
     [Header("Score")]
     [SerializeField] private int points = 10;
@@ -148,6 +152,14 @@ public class TargetMover : MonoBehaviour
         if (pauseTimer > 0f)
         {
             pauseTimer -= Time.deltaTime;
+            return;
+        }
+
+        // Come out of the spawn point once, then stay fully out
+        if (UsesAnchor && !oscillateVertically)
+        {
+            float extendedOffset = verticalMode == VerticalMode.HangFromSpawn ? verticalMin : verticalMax;
+            verticalOffset = Mathf.MoveTowards(verticalOffset, extendedOffset, verticalSpeed * Time.deltaTime);
             return;
         }
 
